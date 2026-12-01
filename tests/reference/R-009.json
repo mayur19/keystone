@@ -1,0 +1,129 @@
+{
+  "id": "R-009",
+  "title": "Finish milestone sits on its predecessor finish",
+  "area": "cpm",
+  "spec": [
+    "5.6"
+  ],
+  "notes": [
+    "A 5d d1-5. Finish milestone M takes A's finish instant (17:00 d5), not the next start.",
+    "B 2d after M: d6-7."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 40
+      },
+      {
+        "id": "M",
+        "duration_h": 0,
+        "type": "finish_milestone"
+      },
+      {
+        "id": "B",
+        "duration_h": 16
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "M"
+      },
+      {
+        "pred": "M",
+        "succ": "B"
+      }
+    ]
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-04T08:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    },
+    "M": {
+      "es": "2027-01-08T17:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-08T17:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    },
+    "B": {
+      "es": "2027-01-11T08:00",
+      "ef": "2027-01-12T17:00",
+      "ls": "2027-01-11T08:00",
+      "lf": "2027-01-12T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    }
+  },
+  "project_finish": "2027-01-12T17:00"
+}

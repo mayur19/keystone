@@ -1,0 +1,110 @@
+{
+  "id": "R-052",
+  "title": "Completed predecessor",
+  "area": "progress",
+  "spec": [
+    "8.1",
+    "8.2"
+  ],
+  "notes": [
+    "A completed d1-3 (actual). Data date d4. B 2d: d4-5."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 24,
+        "progress": {
+          "remaining_h": 0,
+          "actual_start": "2027-01-04T08:00",
+          "actual_finish": "2027-01-06T17:00"
+        }
+      },
+      {
+        "id": "B",
+        "duration_h": 16
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      }
+    ],
+    "data_date": "2027-01-07T08:00"
+  },
+  "expect": {
+    "A": {
+      "start": "2027-01-04T08:00",
+      "finish": "2027-01-06T17:00"
+    },
+    "B": {
+      "es": "2027-01-07T08:00",
+      "ef": "2027-01-08T17:00"
+    }
+  },
+  "project_finish": "2027-01-08T17:00"
+}

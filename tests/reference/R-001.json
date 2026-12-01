@@ -1,0 +1,95 @@
+{
+  "id": "R-001",
+  "title": "Single activity",
+  "area": "cpm",
+  "spec": [
+    "5.1",
+    "5.2"
+  ],
+  "notes": [
+    "A 5d from Mon 4 Jan: d1-d5. Only activity, so late = early."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 40
+      }
+    ],
+    "relationships": []
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-04T08:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    }
+  },
+  "project_finish": "2027-01-08T17:00"
+}

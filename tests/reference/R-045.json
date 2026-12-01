@@ -1,0 +1,115 @@
+{
+  "id": "R-045",
+  "title": "Finish no earlier than",
+  "area": "constraints",
+  "spec": [
+    "6.4"
+  ],
+  "notes": [
+    "A 2d d1-2. B FNET end d5 pushes B to d4-5. A: LF = end d3, LS d2, TF 1d, FF 1d."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 16
+      },
+      {
+        "id": "B",
+        "duration_h": 16,
+        "constraint": {
+          "type": "FNET",
+          "date": "2027-01-08T17:00"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      }
+    ]
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T08:00",
+      "ef": "2027-01-05T17:00",
+      "ls": "2027-01-05T08:00",
+      "lf": "2027-01-06T17:00",
+      "tf_h": 8,
+      "ff_h": 8
+    },
+    "B": {
+      "es": "2027-01-07T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-07T08:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    }
+  },
+  "project_finish": "2027-01-08T17:00"
+}

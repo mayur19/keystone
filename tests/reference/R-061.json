@@ -1,0 +1,137 @@
+{
+  "id": "R-061",
+  "title": "Serial levelling, priority beats float",
+  "area": "levelling",
+  "spec": [
+    "9.3"
+  ],
+  "notes": [
+    "As R-060 but B has priority 1 and A none. Set priorities level first: B d1-2, A d3-5, C d6."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 24,
+        "resources": [
+          {
+            "resource": "R",
+            "units": 1
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "duration_h": 16,
+        "resources": [
+          {
+            "resource": "R",
+            "units": 1
+          }
+        ],
+        "priority": 1
+      },
+      {
+        "id": "C",
+        "duration_h": 8
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "C"
+      },
+      {
+        "pred": "B",
+        "succ": "C"
+      }
+    ],
+    "resources": [
+      {
+        "id": "R",
+        "name": "Crane",
+        "max_units": 1
+      }
+    ],
+    "settings": {
+      "level": true
+    }
+  },
+  "expect": {
+    "A": {
+      "start": "2027-01-06T08:00",
+      "finish": "2027-01-08T17:00"
+    },
+    "B": {
+      "start": "2027-01-04T08:00",
+      "finish": "2027-01-05T17:00"
+    },
+    "C": {
+      "start": "2027-01-11T08:00",
+      "finish": "2027-01-11T17:00"
+    }
+  }
+}

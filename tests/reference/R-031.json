@@ -1,0 +1,181 @@
+{
+  "id": "R-031",
+  "title": "Activities on different calendars",
+  "area": "calendars",
+  "spec": [
+    "4.1",
+    "5.8"
+  ],
+  "notes": [
+    "Four-tens calendar: Mon-Thu 07:00-12:00 and 12:30-17:30.",
+    "A (4X10) 30h: Mon, Tue, Wed -> Wed 17:30. B (STD) 16h: next STD start Thu 08:00, ends Fri 17:00.",
+    "C (4X10) 10h: next 4X10 start after Fri 17:00 is Mon 11 07:00, ends 17:30.",
+    "Backward: B LF = C.LS Mon 07:00 normalised on STD = Fri 17:00, LS Thu 08:00.",
+    "A LF = B.LS Thu 08:00, which is inside A's working day (4X10 starts 07:00), so LF stays Thu 08:00.",
+    "A LS = Thu 08:00 back 30h on 4X10: Thu 1h, Wed 10h, Tue 10h, Mon 9h -> Mon 08:00. TF = Mon 07:00..08:00 = 1h. FF = Wed 17:30..Thu 08:00 on 4X10 = 1h."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "4X10",
+        "name": "Four tens",
+        "week": {
+          "mon": [
+            [
+              "07:00",
+              "12:00"
+            ],
+            [
+              "12:30",
+              "17:30"
+            ]
+          ],
+          "tue": [
+            [
+              "07:00",
+              "12:00"
+            ],
+            [
+              "12:30",
+              "17:30"
+            ]
+          ],
+          "wed": [
+            [
+              "07:00",
+              "12:00"
+            ],
+            [
+              "12:30",
+              "17:30"
+            ]
+          ],
+          "thu": [
+            [
+              "07:00",
+              "12:00"
+            ],
+            [
+              "12:30",
+              "17:30"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 30,
+        "calendar": "4X10"
+      },
+      {
+        "id": "B",
+        "duration_h": 16
+      },
+      {
+        "id": "C",
+        "duration_h": 10,
+        "calendar": "4X10"
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      },
+      {
+        "pred": "B",
+        "succ": "C"
+      }
+    ]
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T07:00",
+      "ef": "2027-01-06T17:30",
+      "ls": "2027-01-04T08:00",
+      "lf": "2027-01-07T08:00",
+      "tf_h": 1,
+      "ff_h": 1
+    },
+    "B": {
+      "es": "2027-01-07T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-07T08:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    },
+    "C": {
+      "es": "2027-01-11T07:00",
+      "ef": "2027-01-11T17:30",
+      "ls": "2027-01-11T07:00",
+      "lf": "2027-01-11T17:30",
+      "tf_h": 0,
+      "ff_h": 0
+    }
+  },
+  "project_finish": "2027-01-11T17:30"
+}

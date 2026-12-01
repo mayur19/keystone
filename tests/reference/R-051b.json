@@ -1,0 +1,114 @@
+{
+  "id": "R-051b",
+  "title": "Out-of-sequence progress, progress override",
+  "area": "progress",
+  "spec": [
+    "8.3"
+  ],
+  "notes": [
+    "Same as R-051a, but progress override ignores the A->B link for B's remaining work: d3-4. Finish is A's end d5."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 40,
+        "progress": {
+          "remaining_h": 24,
+          "actual_start": "2027-01-04T08:00"
+        }
+      },
+      {
+        "id": "B",
+        "duration_h": 32,
+        "progress": {
+          "remaining_h": 16,
+          "actual_start": "2027-01-05T08:00"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      }
+    ],
+    "data_date": "2027-01-06T08:00",
+    "settings": {
+      "progress_logic": "override"
+    }
+  },
+  "expect": {
+    "A": {
+      "ef": "2027-01-08T17:00"
+    },
+    "B": {
+      "ef": "2027-01-07T17:00",
+      "start": "2027-01-05T08:00"
+    }
+  },
+  "project_finish": "2027-01-08T17:00"
+}

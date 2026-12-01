@@ -1,0 +1,122 @@
+{
+  "id": "R-043",
+  "title": "As late as possible",
+  "area": "constraints",
+  "spec": [
+    "6.7"
+  ],
+  "notes": [
+    "A 2d d1-2; C 6d d3-8 drives the finish. B 3d (A) early d3-5, late d6-8.",
+    "ALAP keeps early/late dates but schedules B on its late dates: start d6, finish d8."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 16
+      },
+      {
+        "id": "B",
+        "duration_h": 24,
+        "constraint": {
+          "type": "ALAP"
+        }
+      },
+      {
+        "id": "C",
+        "duration_h": 48
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      },
+      {
+        "pred": "A",
+        "succ": "C"
+      }
+    ]
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T08:00",
+      "ef": "2027-01-05T17:00",
+      "ls": "2027-01-04T08:00",
+      "lf": "2027-01-05T17:00",
+      "tf_h": 0
+    },
+    "B": {
+      "es": "2027-01-06T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-11T08:00",
+      "lf": "2027-01-13T17:00",
+      "start": "2027-01-11T08:00",
+      "finish": "2027-01-13T17:00"
+    }
+  },
+  "project_finish": "2027-01-13T17:00"
+}

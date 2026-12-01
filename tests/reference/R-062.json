@@ -1,0 +1,134 @@
+{
+  "id": "R-062",
+  "title": "Two units available",
+  "area": "levelling",
+  "spec": [
+    "9.1",
+    "9.3"
+  ],
+  "notes": [
+    "R limit 2; A, B, C each 2d needing 1 unit, no links, all TF 0. ID order breaks ties: A and B d1-2, C d3-4."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 16,
+        "resources": [
+          {
+            "resource": "R",
+            "units": 1
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "duration_h": 16,
+        "resources": [
+          {
+            "resource": "R",
+            "units": 1
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "duration_h": 16,
+        "resources": [
+          {
+            "resource": "R",
+            "units": 1
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "resources": [
+      {
+        "id": "R",
+        "name": "Crew",
+        "max_units": 2
+      }
+    ],
+    "settings": {
+      "level": true
+    }
+  },
+  "expect": {
+    "A": {
+      "start": "2027-01-04T08:00",
+      "finish": "2027-01-05T17:00"
+    },
+    "B": {
+      "start": "2027-01-04T08:00",
+      "finish": "2027-01-05T17:00"
+    },
+    "C": {
+      "start": "2027-01-06T08:00",
+      "finish": "2027-01-07T17:00"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "R-020",
+  "title": "Start-to-start with lag",
+  "area": "relationships",
+  "spec": [
+    "5.2",
+    "5.3",
+    "5.7"
+  ],
+  "notes": [
+    "A 5d d1-5. B may start 2d after A starts: d3, runs 4d d3-6.",
+    "Backward: A LS <= B.LS - 2d = d1; LF = LS + 5d = d5. TF 0. FF = B.ES - (A.ES + 2d) = 0."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 40
+      },
+      {
+        "id": "B",
+        "duration_h": 32
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B",
+        "type": "SS",
+        "lag_h": 16
+      }
+    ]
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-04T08:00",
+      "ef": "2027-01-08T17:00",
+      "ls": "2027-01-04T08:00",
+      "lf": "2027-01-08T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    },
+    "B": {
+      "es": "2027-01-06T08:00",
+      "ef": "2027-01-11T17:00",
+      "ls": "2027-01-06T08:00",
+      "lf": "2027-01-11T17:00",
+      "tf_h": 0,
+      "ff_h": 0
+    }
+  },
+  "project_finish": "2027-01-11T17:00"
+}

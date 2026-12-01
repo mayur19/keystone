@@ -1,0 +1,106 @@
+{
+  "id": "R-053",
+  "title": "Unstarted work cannot start before the data date",
+  "area": "progress",
+  "spec": [
+    "8.2"
+  ],
+  "notes": [
+    "Data date d4, nothing started. A 2d: d4-5. B 1d: d6."
+  ],
+  "project": {
+    "format": "keystone-project",
+    "version": 1,
+    "name": "reference",
+    "start": "2027-01-04T00:00",
+    "default_calendar": "STD",
+    "calendars": [
+      {
+        "id": "STD",
+        "name": "Standard 5x8",
+        "week": {
+          "mon": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "12:00"
+            ],
+            [
+              "13:00",
+              "17:00"
+            ]
+          ]
+        }
+      }
+    ],
+    "activities": [
+      {
+        "id": "A",
+        "duration_h": 16
+      },
+      {
+        "id": "B",
+        "duration_h": 8
+      }
+    ],
+    "relationships": [
+      {
+        "pred": "A",
+        "succ": "B"
+      }
+    ],
+    "data_date": "2027-01-07T08:00"
+  },
+  "expect": {
+    "A": {
+      "es": "2027-01-07T08:00",
+      "ef": "2027-01-08T17:00",
+      "tf_h": 0
+    },
+    "B": {
+      "es": "2027-01-11T08:00",
+      "ef": "2027-01-11T17:00",
+      "tf_h": 0
+    }
+  },
+  "project_finish": "2027-01-11T17:00"
+}
