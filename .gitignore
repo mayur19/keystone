@@ -1,0 +1,11 @@
+/bin/
+/web/dist/
+node_modules/
+/tests/perf/test-results/
+/tests/perf/playwright-report/
+*.tmp
+*.test
+*.out
+*.prof
+/coverage.html
+.DS_Store
