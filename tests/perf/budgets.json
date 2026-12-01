@@ -1,0 +1,21 @@
+{
+  "comment": "Performance budgets. Times are wall-clock on the reference machine (4 cores, 16 GB, no GPU). See SPEC section 12.",
+  "activities": 10000,
+  "seed": 20270104,
+  "budgets_ms": {
+    "load_project_file": 300,
+    "save_project_file": 300,
+    "cpm_fs_only": 150,
+    "cpm_full": 400,
+    "cpm_full_plus_levelling": 2000,
+    "incremental_reschedule_one_edit": 50,
+    "api_schedule_roundtrip": 800
+  },
+  "gantt": {
+    "first_paint_ms": 1500,
+    "scroll_frame_p95_ms": 16,
+    "scroll_frame_max_ms": 50,
+    "zoom_frame_p95_ms": 33,
+    "drag_frame_p95_ms": 16
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "keystone-perf",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Optional browser performance harness for the Gantt chart. Needs Chrome and Playwright.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0"
+  }
+}
