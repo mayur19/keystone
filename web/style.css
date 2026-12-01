@@ -1,0 +1,22 @@
+:root {
+  --bg: #fbfbf8;
+  --ink: #1d232a;
+  --muted: #6b7480;
+  --line: #e2e4e0;
+  --bar: #3d6fb4;
+  --bar-critical: #c2412d;
+  --milestone: #1d232a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+body { display: flex; flex-direction: column; }
+.topbar {
+  display: flex; gap: 1rem; align-items: baseline;
+  padding: 0.5rem 1rem; border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; letter-spacing: 0.02em; }
+.project-name { color: var(--muted); }
+.status { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gantt-host { flex: 1; position: relative; overflow: hidden; }
+#gantt { position: absolute; inset: 0; width: 100%; height: 100%; }
